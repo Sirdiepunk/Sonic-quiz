@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Qué personaje de Sonic eres?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#0f0f0f;
+  color:white;
+  text-align:center;
+}
+.container{padding:20px;}
+button{
+  padding:12px 20px;
+  margin:8px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+.hidden{display:none;}
+img{max-width:200px;margin:10px;}
+.question{margin:20px 0;}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🌀 ¿Qué personaje de Sonic eres?</h1>
+
+<div id="genderSelect">
+  <h2>Elige qué personajes quieres considerar</h2>
+  <button onclick="setGender('male')">Hombres</button>
+  <button onclick="setGender('female')">Mujeres</button>
+  <button onclick="setGender('all')">Todos</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questionContainer"></div>
+  <button onclick="nextQuestion()">Siguiente</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="resultTitle"></h2>
+  <img id="resultImage" src="">
+  <p id="resultDesc"></p>
+</div>
+
+</div>
+
+<script>
+let genderFilter = 'all';
+let currentQuestion = 0;
+let answers = [];
+
+const questions = [
+"1️⃣ Te dan una misión peligrosa, ¿qué haces?",
+"2️⃣ Cuando algo sale mal tú...",
+"3️⃣ En tu grupo de amigos tú eres...",
+"4️⃣ Tu peor defecto...",
+"5️⃣ Si alguien se mete con un amigo...",
+"6️⃣ Lo que más valoras...",
+"7️⃣ En el amor tú eres...",
+"8️⃣ Bajo presión tú...",
+"9️⃣ Lo que más te molesta...",
+"🔟 Como líder tú...",
+"1️⃣1️⃣ Decisiones importantes las tomas...",
+"1️⃣2️⃣ Tu frase sería..."
+];
+
+const options = ["A","B","C","D"];
+
+function setGender(g){
+  genderFilter = g;
+  document.getElementById('genderSelect').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  showQuestion();
+}
+
+function showQuestion(){
+  if(currentQuestion >= questions.length){
+    showResult();
+    return;
+  }
+
+  let html = "<div class='question'><h3>"+questions[currentQuestion]+"</h3>";
+  options.forEach(o=>{
+    html += `<button onclick="selectAnswer('${o}')">${o}</button>`;
+  });
+  html += "</div>";
+
+  document.getElementById('questionContainer').innerHTML = html;
+}
+
+function selectAnswer(a){
+  answers.push(a);
+}
+
+function nextQuestion(){
+  if(answers.length <= currentQuestion){
+    alert("Elige una opción");
+    return;
+  }
+  currentQuestion++;
+  showQuestion();
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+
+  // Lógica simple basada en tus patrones
+  let dCount = answers.filter(a=>a==="D").length;
+
+  let character = {
+    name:"Shadow the Hedgehog",
+    img:"https://static.wikia.nocookie.net/sonic/images/6/6f/Shadow.png",
+    desc:"Eres protector, profundo, guiado por principios y con una lealtad inquebrantable."
+  };
+
+  if(dCount < 5){
+    character = {
+      name:"Sonic the Hedgehog",
+      img:"https://static.wikia.nocookie.net/sonic/images/5/5a/Sonic.png",
+      desc:"Eres libre, energético, optimista y valiente."
+    };
+  }
+
+  document.getElementById('resultTitle').innerText = character.name;
+  document.getElementById('resultImage').src = character.img;
+  document.getElementById('resultDesc').innerText = character.desc;
+}
+</script>
+
+</body>
+</html>
